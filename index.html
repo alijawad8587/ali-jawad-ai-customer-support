@@ -3,237 +3,896 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI Customer Support</title>
+    <title>Ali Jawad | Web Development Services</title>
+    <meta
+      name="description"
+      content="A modern web development service landing page for Ali Jawad, covering websites, e-commerce, CMS, web apps, UI/UX, SEO, security, and performance."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        color-scheme: light;
-        --ink: #172026;
-        --muted: #5d6872;
-        --line: #dce3e8;
-        --surface: #ffffff;
-        --soft: #f5f7f8;
-        --accent: #0f766e;
-        --accent-dark: #115e59;
-        --gold: #c58b1c;
+        --primary: #062d35;
+        --secondary: #071b2c;
+        --card: #0b3a42;
+        --accent: #14f1d9;
+        --text: #ffffff;
+        --muted: #cbd5e1;
+        --border: #1e5963;
+        --shadow: rgba(0, 0, 0, 0.28);
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: var(--ink);
-        background: var(--soft);
+        font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background: var(--primary);
       }
 
-      header {
-        min-height: 92vh;
-        display: grid;
-        align-items: center;
-        padding: 32px min(7vw, 88px);
-        background:
-          linear-gradient(90deg, rgba(23, 32, 38, 0.82), rgba(23, 32, 38, 0.28)),
-          url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1800&q=80") center/cover;
-        color: white;
-      }
-
-      nav {
-        position: absolute;
-        inset: 24px min(7vw, 88px) auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-      }
-
-      .brand {
-        font-size: 15px;
-        font-weight: 800;
-        letter-spacing: 0;
-      }
-
-      .nav-actions {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-
-      .nav-actions a,
-      .hero a {
+      a {
         color: inherit;
         text-decoration: none;
       }
 
-      .button {
+      img,
+      svg {
+        max-width: 100%;
+      }
+
+      .container {
+        width: min(1200px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        background: rgba(7, 27, 44, 0.9);
+        border-bottom: 1px solid rgba(30, 89, 99, 0.7);
+        backdrop-filter: blur(18px);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 150px;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .logo-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--secondary);
+        background: var(--accent);
+        box-shadow: 0 0 34px rgba(20, 241, 217, 0.35);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 44px;
-        padding: 0 18px;
-        border-radius: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.32);
-        font-weight: 700;
+        min-height: 52px;
+        padding: 0 24px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 800;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
       }
 
-      .button.primary {
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-primary {
+        color: var(--secondary);
         background: var(--accent);
         border-color: var(--accent);
+        box-shadow: 0 18px 42px rgba(20, 241, 217, 0.2);
+      }
+
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.04);
       }
 
       .hero {
-        max-width: 720px;
-        padding-top: 64px;
+        min-height: 710px;
+        display: grid;
+        align-items: center;
+        padding: 84px 0 96px;
+        background:
+          radial-gradient(circle at 85% 20%, rgba(20, 241, 217, 0.16), transparent 32%),
+          linear-gradient(135deg, var(--secondary), var(--primary));
+        overflow: hidden;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 54px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 2px;
+        background: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
       }
 
       h1 {
-        margin: 0 0 18px;
-        font-size: clamp(42px, 7vw, 86px);
-        line-height: 0.98;
-        letter-spacing: 0;
+        max-width: 760px;
+        margin-bottom: 22px;
+        font-size: clamp(38px, 6vw, 64px);
+        line-height: 1.02;
+        letter-spacing: -0.06em;
       }
 
       .hero p {
-        max-width: 620px;
-        margin: 0 0 28px;
-        font-size: clamp(18px, 2vw, 23px);
-        line-height: 1.55;
-        color: rgba(255, 255, 255, 0.88);
-      }
-
-      main {
-        padding: 48px min(7vw, 88px) 72px;
-      }
-
-      .metrics {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: -96px;
-        position: relative;
-      }
-
-      .metric,
-      .panel {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 24px;
-        box-shadow: 0 18px 45px rgba(30, 44, 52, 0.08);
-      }
-
-      .metric strong {
-        display: block;
-        font-size: 34px;
-        margin-bottom: 6px;
-      }
-
-      .metric span,
-      .panel p,
-      li {
+        max-width: 690px;
+        margin-bottom: 32px;
         color: var(--muted);
-        line-height: 1.6;
+        font-size: 19px;
+        line-height: 1.75;
       }
 
-      .grid {
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 430px;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 34px;
+        background: linear-gradient(145deg, rgba(11, 58, 66, 0.92), rgba(7, 27, 44, 0.92));
+        box-shadow: 0 32px 90px var(--shadow);
+      }
+
+      .browser-card {
+        height: 100%;
+        min-height: 380px;
+        overflow: hidden;
+        border: 1px solid rgba(203, 213, 225, 0.14);
+        border-radius: 24px;
+        background: #092630;
+      }
+
+      .browser-top {
+        display: flex;
+        gap: 8px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .browser-top span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.8;
+      }
+
+      .dashboard {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
-        margin-top: 28px;
+        gap: 16px;
+        padding: 22px;
+      }
+
+      .dash-panel {
+        min-height: 118px;
+        padding: 18px;
+        border: 1px solid rgba(30, 89, 99, 0.9);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.045);
+      }
+
+      .dash-panel.large {
+        grid-column: 1 / -1;
+        min-height: 145px;
+      }
+
+      .dash-line {
+        height: 11px;
+        margin-bottom: 12px;
+        border-radius: 20px;
+        background: rgba(203, 213, 225, 0.2);
+      }
+
+      .dash-line.short {
+        width: 58%;
+      }
+
+      .dash-metric {
+        color: var(--accent);
+        font-size: 34px;
+        font-weight: 900;
+      }
+
+      .floating-badge {
+        position: absolute;
+        right: -18px;
+        bottom: 48px;
+        width: 210px;
+        padding: 18px;
+        border: 1px solid rgba(20, 241, 217, 0.4);
+        border-radius: 22px;
+        background: rgba(7, 27, 44, 0.92);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .floating-badge strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--accent);
+        font-size: 28px;
+      }
+
+      section {
+        padding: 90px 0;
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: 42px;
+      }
+
+      .section-head.center {
+        margin-inline: auto;
+        text-align: center;
       }
 
       h2 {
-        margin: 0 0 10px;
-        font-size: 28px;
-        letter-spacing: 0;
+        margin-bottom: 16px;
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.12;
+        letter-spacing: -0.045em;
       }
 
-      ul {
-        padding-left: 20px;
-        margin: 14px 0 0;
-      }
-
-      footer {
-        padding: 28px min(7vw, 88px);
+      .lead,
+      .section-head p,
+      .card p,
+      .industry-card p,
+      .footer p {
         color: var(--muted);
-        background: white;
-        border-top: 1px solid var(--line);
+        font-size: 17px;
+        line-height: 1.75;
       }
 
-      @media (max-width: 760px) {
-        nav {
-          inset: 18px 20px auto;
-        }
+      .overview {
+        background: var(--primary);
+      }
 
-        .nav-actions a:first-child {
+      .overview-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.85fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .feature-list {
+        display: grid;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .feature-list li {
+        padding: 18px 20px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .models,
+      .services,
+      .tech,
+      .contact {
+        background: var(--secondary);
+      }
+
+      .model-grid,
+      .services-grid,
+      .industries-grid,
+      .insights-grid,
+      .footer-grid {
+        display: grid;
+        gap: 22px;
+      }
+
+      .model-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .card,
+      .industry-card,
+      .insight-card,
+      .contact-form {
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: 0 20px 52px rgba(0, 0, 0, 0.12);
+      }
+
+      .card {
+        min-height: 385px;
+        padding: 28px;
+      }
+
+      .icon {
+        display: grid;
+        width: 68px;
+        height: 68px;
+        margin-bottom: 64px;
+        place-items: center;
+        border-radius: 20px;
+        color: var(--secondary);
+        background: var(--accent);
+        font-size: 30px;
+      }
+
+      .card h3,
+      .industry-card h3,
+      .insight-card h3 {
+        margin-bottom: 12px;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .card-link {
+        display: inline-flex;
+        margin-top: 12px;
+        color: var(--accent);
+        font-weight: 900;
+      }
+
+      .industries-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .industry-card {
+        min-height: 270px;
+        padding: 30px;
+        background:
+          linear-gradient(180deg, rgba(20, 241, 217, 0.09), transparent),
+          var(--card);
+      }
+
+      .industry-card .number {
+        display: inline-block;
+        margin-bottom: 58px;
+        color: var(--accent);
+        font-weight: 900;
+      }
+
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 22px;
+      }
+
+      .tech-item {
+        display: grid;
+        min-height: 92px;
+        place-items: center;
+        gap: 8px;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        color: var(--muted);
+        background: rgba(11, 58, 66, 0.75);
+        font-size: 14px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .tech-item span:first-child {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border-radius: 16px;
+        color: var(--secondary);
+        background: var(--accent);
+        font-size: 22px;
+      }
+
+      .insights-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .insight-card {
+        overflow: hidden;
+      }
+
+      .insight-thumb {
+        min-height: 180px;
+        background:
+          linear-gradient(135deg, rgba(20, 241, 217, 0.72), rgba(7, 27, 44, 0.65)),
+          repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0 10px, transparent 10px 20px);
+      }
+
+      .insight-body {
+        padding: 24px;
+      }
+
+      .cta {
+        padding: 78px 0;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(20, 241, 217, 0.2), transparent 30%),
+          var(--primary);
+      }
+
+      .cta-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 44px;
+        border: 1px solid rgba(20, 241, 217, 0.38);
+        border-radius: 32px;
+        background: linear-gradient(135deg, rgba(11, 58, 66, 0.95), rgba(7, 27, 44, 0.95));
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 18px;
+        max-width: 720px;
+        padding: 30px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      label {
+        display: grid;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        color: var(--text);
+        background: rgba(7, 27, 44, 0.75);
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 160px;
+        padding-top: 16px;
+        resize: vertical;
+      }
+
+      .footer {
+        padding: 70px 0 28px;
+        background: #041820;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.2fr repeat(3, 1fr);
+        margin-bottom: 42px;
+      }
+
+      .footer h3,
+      .footer h4 {
+        margin-bottom: 14px;
+      }
+
+      .footer ul {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+      }
+
+      .footer-bottom {
+        padding-top: 24px;
+        border-top: 1px solid rgba(30, 89, 99, 0.65);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 980px) {
+        .nav-links {
           display: none;
         }
 
-        header,
-        main,
-        footer {
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-
-        .metrics,
-        .grid {
+        .hero-grid,
+        .overview-grid,
+        .contact-grid,
+        .cta-box {
           grid-template-columns: 1fr;
         }
 
-        .metrics {
-          margin-top: -72px;
+        .services-grid,
+        .industries-grid,
+        .model-grid,
+        .insights-grid,
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .tech-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          width: min(100% - 32px, 1200px);
+        }
+
+        .navbar {
+          min-height: 74px;
+        }
+
+        .nav-inner .btn {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+          padding: 58px 0 72px;
+        }
+
+        .hero-grid,
+        .services-grid,
+        .industries-grid,
+        .model-grid,
+        .insights-grid,
+        .footer-grid,
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 38px;
+        }
+
+        h2 {
+          font-size: 30px;
+        }
+
+        section {
+          padding: 64px 0;
+        }
+
+        .hero-visual {
+          min-height: 360px;
+          padding: 16px;
+        }
+
+        .floating-badge {
+          right: 10px;
+          bottom: 22px;
+        }
+
+        .tech-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cta-box {
+          display: grid;
+          padding: 28px;
         }
       }
     </style>
   </head>
   <body>
-    <nav>
-      <div class="brand">AI Customer Support</div>
-      <div class="nav-actions">
-        <a href="#workflow">Workflow</a>
-        <a class="button" href="mailto:support@example.com">Contact</a>
+    <nav class="navbar" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a class="logo" href="#top" aria-label="Ali Jawad home">
+          <span class="logo-mark">AJ</span>
+          <span>Ali Jawad</span>
+        </a>
+        <div class="nav-links" aria-label="Page sections">
+          <a href="#services">What We Do</a>
+          <a href="#industries">Who We Help</a>
+          <a href="#overview">Who We Are</a>
+          <a href="#tech">How We Deliver</a>
+          <a href="#contact">Start Project</a>
+        </div>
+        <a class="btn btn-primary" href="#contact">Let's Talk Business</a>
       </div>
     </nav>
 
-    <header>
-      <section class="hero">
-        <h1>AI Customer Support</h1>
-        <p>Resolve common questions instantly, route complex requests cleanly, and give every customer a faster path to a human when it matters.</p>
-        <a class="button primary" href="#workflow">View Workflow</a>
-      </section>
+    <header id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Web Development</span>
+          <h1>Build Fast, Modern, and Scalable Websites</h1>
+          <p>
+            We create professional websites, e-commerce stores, and web applications that help businesses grow online. Our
+            websites are responsive, secure, fast-loading, and designed to give users a smooth digital experience.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Build Your Website Now</a>
+            <a class="btn btn-ghost" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Website dashboard preview">
+          <div class="browser-card">
+            <div class="browser-top"><span></span><span></span><span></span></div>
+            <div class="dashboard">
+              <div class="dash-panel large">
+                <div class="dash-line"></div>
+                <div class="dash-line short"></div>
+                <div class="dash-metric">98%</div>
+              </div>
+              <div class="dash-panel">
+                <div class="dash-line"></div>
+                <div class="dash-line short"></div>
+              </div>
+              <div class="dash-panel">
+                <div class="dash-line"></div>
+                <div class="dash-line short"></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-badge"><strong>3.2s</strong><span>average load-time improvement after optimization</span></div>
+        </div>
+      </div>
     </header>
 
     <main>
-      <section class="metrics" aria-label="Support metrics">
-        <div class="metric"><strong>24/7</strong><span>Always-on response coverage</span></div>
-        <div class="metric"><strong>3x</strong><span>Faster first replies for common tickets</span></div>
-        <div class="metric"><strong>100%</strong><span>Human handoff for sensitive cases</span></div>
+      <section class="models" aria-labelledby="models-title">
+        <div class="container">
+          <div class="section-head center">
+            <span class="eyebrow">Delivery Models</span>
+            <h2 id="models-title">Flexible support for every project stage</h2>
+            <p>Choose a build style that matches your budget, timeline, and communication needs.</p>
+          </div>
+          <div class="model-grid">
+            <article class="card"><div class="icon">🏢</div><h3>Onshore Collaboration</h3><p>Close communication, faster planning sessions, and direct project alignment with your business team.</p></article>
+            <article class="card"><div class="icon">🌍</div><h3>Offshore Development</h3><p>Cost-effective execution for websites, dashboards, portals, and ongoing web development tasks.</p></article>
+            <article class="card"><div class="icon">🤝</div><h3>Nearshore Support</h3><p>Balanced time-zone overlap for regular updates, agile sprints, and dependable delivery momentum.</p></article>
+          </div>
+        </div>
       </section>
 
-      <section id="workflow" class="grid">
-        <article class="panel">
-          <h2>Support Flow</h2>
-          <p>The assistant captures intent, checks knowledge, answers with confidence, and escalates when confidence is low.</p>
-          <ul>
-            <li>FAQ and order-status answers</li>
-            <li>Ticket summaries for agents</li>
-            <li>Clean escalation rules</li>
+      <section id="overview" class="overview" aria-labelledby="overview-title">
+        <div class="container overview-grid">
+          <div>
+            <span class="eyebrow">Overview</span>
+            <h2 id="overview-title">Professional web platforms that are easy to grow</h2>
+            <p class="lead">
+              Our web development service helps businesses build strong digital platforms. Whether you need a small business
+              website, portfolio, e-commerce store, or complete web application, we design and develop solutions that are fast,
+              secure, mobile-friendly, and easy to manage.
+            </p>
+          </div>
+          <ul class="feature-list" aria-label="Core strengths">
+            <li><strong>Modern technology:</strong> clean frontend builds with scalable backend planning.</li>
+            <li><strong>Responsive design:</strong> layouts that feel smooth on mobile, tablet, and desktop.</li>
+            <li><strong>Speed focused:</strong> optimized assets, caching strategy, and lightweight pages.</li>
+            <li><strong>Security ready:</strong> SSL, validation, safe forms, and reliable maintenance practices.</li>
           </ul>
-        </article>
-        <article class="panel">
-          <h2>Ready for Vercel</h2>
-          <p>This starter page is intentionally simple, fast, and deployable as a static site from GitHub or the Vercel CLI.</p>
-          <ul>
-            <li>No backend required</li>
-            <li>Works with Vercel static hosting</li>
-            <li>Easy to replace with a full app later</li>
-          </ul>
-        </article>
+        </div>
+      </section>
+
+      <section id="services" class="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">What we are good at</span>
+            <h2 id="services-title">Web development services for real business needs</h2>
+            <p>From first landing page to full web app, every service is structured to support usability, performance, and growth.</p>
+          </div>
+          <div class="services-grid">
+            <article class="card"><div class="icon">💻</div><h3>Custom Web Development</h3><p>Business ke hisaab se custom website with clean code, strong layout, and clear conversion paths.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">🛒</div><h3>E-Commerce Development</h3><p>Online store with cart, payment, product catalog, checkout flow, and customer-friendly shopping experience.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">📝</div><h3>CMS Development</h3><p>Website jahan client content khud update kare through simple admin workflows and flexible sections.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">📊</div><h3>Web Application Development</h3><p>CRM, dashboard, portal, booking system, and internal tools built around your daily operations.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">🎨</div><h3>UI/UX Design</h3><p>Clean layout, easy navigation, accessible sections, and user journeys that reduce confusion.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">🔌</div><h3>API Integration</h3><p>Payment, WhatsApp, maps, CRM, analytics, and third-party tools connected into your website.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">🧰</div><h3>Website Maintenance</h3><p>Updates, bug fixing, backup planning, content support, and small improvements after launch.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">🔎</div><h3>SEO Integration</h3><p>Google ranking ke liye structure, metadata, semantic HTML, fast pages, and crawl-friendly content.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">🔐</div><h3>Web Security</h3><p>SSL, validation, secure forms, spam protection, and practical security checks for your forms.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+            <article class="card"><div class="icon">⚡</div><h3>Performance Optimization</h3><p>Fast loading, image compression, caching, lean CSS, and page improvements that visitors feel.</p><a class="card-link" href="#contact">Get in Touch →</a></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="industries" class="industries" aria-labelledby="industries-title">
+        <div class="container">
+          <div class="section-head center">
+            <span class="eyebrow">Industries</span>
+            <h2 id="industries-title">Websites for the teams your customers trust</h2>
+          </div>
+          <div class="industries-grid">
+            <article class="industry-card"><span class="number">01</span><h3>Education</h3><p>Course sites, student portals, and learning landing pages.</p></article>
+            <article class="industry-card"><span class="number">02</span><h3>Retail</h3><p>Product showcases, lead pages, and local business websites.</p></article>
+            <article class="industry-card"><span class="number">03</span><h3>Healthcare</h3><p>Clinic pages, appointment flows, and patient-friendly information.</p></article>
+            <article class="industry-card"><span class="number">04</span><h3>Real Estate</h3><p>Property listings, broker portfolios, and inquiry funnels.</p></article>
+            <article class="industry-card"><span class="number">05</span><h3>E-Commerce</h3><p>Online stores, checkout experiences, and product management.</p></article>
+            <article class="industry-card"><span class="number">06</span><h3>Finance</h3><p>Secure service pages, calculators, and trust-building content.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="tech" class="tech" aria-labelledby="tech-title">
+        <div class="container">
+          <div class="section-head center">
+            <span class="eyebrow">Tech Stack</span>
+            <h2 id="tech-title">Beginner-friendly tools with professional results</h2>
+            <p>Simple, modern technologies that are practical for a portfolio project and scalable for real client work.</p>
+          </div>
+          <div class="tech-grid" aria-label="Technology list">
+            <div class="tech-item"><span>H</span><span>HTML</span></div>
+            <div class="tech-item"><span>C</span><span>CSS</span></div>
+            <div class="tech-item"><span>JS</span><span>JavaScript</span></div>
+            <div class="tech-item"><span>⚛</span><span>React</span></div>
+            <div class="tech-item"><span>N</span><span>Next.js</span></div>
+            <div class="tech-item"><span>TW</span><span>Tailwind</span></div>
+            <div class="tech-item"><span>⚙</span><span>Node.js</span></div>
+            <div class="tech-item"><span>EX</span><span>Express</span></div>
+            <div class="tech-item"><span>DB</span><span>MongoDB</span></div>
+            <div class="tech-item"><span>🔥</span><span>Firebase</span></div>
+            <div class="tech-item"><span>▲</span><span>Vercel</span></div>
+            <div class="tech-item"><span>NF</span><span>Netlify</span></div>
+            <div class="tech-item"><span>J</span><span>Jest</span></div>
+            <div class="tech-item"><span>CY</span><span>Cypress</span></div>
+            <div class="tech-item"><span>F</span><span>Figma</span></div>
+            <div class="tech-item"><span>API</span><span>Integrations</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="insights" aria-labelledby="insights-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Featured Insights</span>
+            <h2 id="insights-title">Ideas for smarter website decisions</h2>
+          </div>
+          <div class="insights-grid">
+            <article class="insight-card"><div class="insight-thumb"></div><div class="insight-body"><h3>Landing Page Checklist</h3><p>How to plan sections, copy, CTAs, and trust signals before writing code.</p></div></article>
+            <article class="insight-card"><div class="insight-thumb"></div><div class="insight-body"><h3>E-Commerce Essentials</h3><p>Key store features that help customers browse, decide, and purchase confidently.</p></div></article>
+            <article class="insight-card"><div class="insight-thumb"></div><div class="insight-body"><h3>Performance Basics</h3><p>Simple speed wins for images, CSS, fonts, and mobile-first website delivery.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="container cta-box">
+          <div>
+            <span class="eyebrow">Ready to get started?</span>
+            <h2 id="cta-title">Let’s build a website that works as hard as your business.</h2>
+            <p class="lead">Share your idea, timeline, and budget. We will map the best starting point for your project.</p>
+          </div>
+          <a class="btn btn-primary" href="#contact">Start a Project</a>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <h2 id="contact-title">Tell us what you want to build</h2>
+            <p class="lead">Use the form to describe your website, e-commerce store, CMS, or web app. The clearer the details, the faster the plan.</p>
+          </div>
+          <form class="contact-form">
+            <div class="form-row">
+              <label>Full Name<input type="text" name="name" placeholder="Ali Jawad" /></label>
+              <label>Email<input type="email" name="email" placeholder="ali@example.com" /></label>
+            </div>
+            <div class="form-row">
+              <label>Phone Number<input type="tel" name="phone" placeholder="+1 555 000 1234" /></label>
+              <label>Company Name<input type="text" name="company" placeholder="Your company" /></label>
+            </div>
+            <div class="form-row">
+              <label>Service Required<select name="service"><option>Custom Web Development</option><option>E-Commerce Development</option><option>CMS Development</option><option>Web Application</option><option>Maintenance / SEO</option></select></label>
+              <label>Budget<select name="budget"><option>$500 - $1,500</option><option>$1,500 - $5,000</option><option>$5,000 - $10,000</option><option>$10,000+</option></select></label>
+            </div>
+            <label>Project Details<textarea name="details" placeholder="Tell us about your goals, pages, features, and deadline..."></textarea></label>
+            <button class="btn btn-primary" type="submit">Submit Project Request</button>
+          </form>
+        </div>
       </section>
     </main>
 
-    <footer>Built for fast support teams.</footer>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h3>Ali Jawad Web Development</h3>
+            <p>Modern websites, stores, and web applications for businesses that want clean design and dependable performance.</p>
+          </div>
+          <div><h4>Company</h4><ul><li>About</li><li>Portfolio</li><li>Process</li><li>Contact</li></ul></div>
+          <div><h4>Services</h4><ul><li>Web Development</li><li>E-Commerce</li><li>CMS</li><li>SEO</li></ul></div>
+          <div><h4>Resources</h4><ul><li>Insights</li><li>Case Studies</li><li>Support</li><li>Subscribe</li></ul></div>
+        </div>
+        <div class="footer-bottom">© 2026 Ali Jawad. Portfolio service landing page concept.</div>
+      </div>
+    </footer>
   </body>
 </html>
